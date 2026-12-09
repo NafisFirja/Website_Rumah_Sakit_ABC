@@ -1,0 +1,27 @@
+/* Kustomisasi halus untuk animasi & scrollbar */
+.hero-pattern {
+  background-color: #f0fdfa;
+  background-image: radial-gradient(#0d948818 1.5px, transparent 1.5px), radial-gradient(#0284c714 1.5px, #f0fdfa 1.5px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+.wa-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #22c55e;
+  animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  z-index: -1;
+}
+/* Kalkulator risiko jantung */
+.toggle-btn.selected { background-color: #ffffff; color: #17389e; border-color: #ffffff; }
+#risk-submit:disabled { background-color: #c9cbe0; color: #7a7d9c; cursor: not-allowed; }
+#risk-submit:not(:disabled) { background-color: #ffffff; color: #17389e; cursor: pointer; }
+#risk-submit:not(:disabled):hover { background-color: #e0e7ff; }
+.risk-select option { color: #0f172a; }

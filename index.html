@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rumah Sakit ABC — Layanan Kesehatan & Homecare Terpercaya 24 Jam</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Boxicons untuk ikon medis & sosial media -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-white text-slate-700 antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- ==================== TOP BAR INFO KONTAK ==================== -->
+  <div class="bg-brand-800 text-white text-xs sm:text-sm py-2.5 px-4 border-b border-brand-700">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:gap-x-6">
+        <a href="tel:+6285129640490" class="flex items-center gap-1.5 hover:text-brand-200 transition">
+          <i class="bx bxs-phone-call text-brand-300 text-base"></i>
+          <span>Call Center 24 Jam: <strong>(+62) 851-2964-0490</strong></span>
+        </a>
+        <a href="tel:+62895385138956" class="flex items-center gap-1.5 hover:text-brand-200 transition">
+          <i class="bx bxs-ambulance text-brand-300 text-base"></i>
+          <span>IGD 24 Jam: <strong>+62 895-3851-38956</strong></span>
+        </a>
+        <a href="mailto:halo@rumahsakitabc.co.id" class="hidden md:flex items-center gap-1.5 hover:text-brand-200 transition">
+          <i class="bx bxs-envelope text-brand-300 text-base"></i>
+          <span>halo@rumahsakitabc.co.id</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5 text-brand-100">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Siaga 24 Jam / 7 Hari (RS & Homecare)</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NAVBAR STICKY ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Brand -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-skybrand-600 flex items-center justify-center text-white shadow-md shadow-brand-600/20 group-hover:scale-105 transition">
+            <i class="bx bx-plus-medical text-2xl"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight block leading-none">
+              Rumah Sakit <span class="text-brand-600">ABC</span>
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 tracking-wider uppercase">Medical Center & Homecare</span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+          <a href="#beranda" class="hover:text-brand-600 transition">Beranda</a>
+          <a href="#keunggulan" class="hover:text-brand-600 transition">Tentang & Keunggulan</a>
+          <a href="#layanan" class="hover:text-brand-600 transition">Layanan Kami</a>
+          <a href="#risiko-jantung" class="hover:text-brand-600 transition">Risiko Jantung</a>
+          <a href="#cara-pesan" class="hover:text-brand-600 transition">Cara Pemesanan</a>
+          <a href="#testimoni" class="hover:text-brand-600 transition">Testimoni</a>
+          <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
+        </nav>
+
+        <!-- CTA & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="openBookingModal('Konsultasi Medis Umum')" class="hidden sm:inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-brand-600/20 transition cursor-pointer">
+            <i class="bx bx-calendar-check text-lg"></i>
+            <span>Pesan Layanan</span>
+          </button>
+
+          <!-- Tombol Menu Mobile -->
+          <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition">
+            <i class="bx bx-menu text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-700">Beranda</a>
+      <a href="#keunggulan" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-700">Tentang & Keunggulan</a>
+      <a href="#layanan" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-700">Layanan Kami</a>
+      <a href="#risiko-jantung" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-700">Hitung Risiko Jantung</a>
+      <a href="#cara-pesan" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-700">Cara Pemesanan</a>
+      <a href="#testimoni" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-700">Testimoni</a>
+      <a href="#faq" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-700">FAQ</a>
+      <div class="pt-2">
+        <button onclick="openBookingModal('Konsultasi Medis Umum')" class="w-full flex items-center justify-center gap-2 bg-brand-600 text-white font-semibold py-3 rounded-xl shadow">
+          <i class="bx bx-calendar-check text-lg"></i>
+          <span>Pesan Layanan Sekarang</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="beranda" class="hero-pattern relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-brand-100/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Kolom Teks Hero -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-brand-200 text-brand-700 text-xs sm:text-sm font-semibold shadow-sm">
+            <i class="bx bxs-badge-check text-brand-600 text-base"></i>
+            <span>Pelayanan Rumah Sakit & Homecare Medis 24 Jam</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-tight">
+            Layanan Kesehatan & Homecare Terpercaya — <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-skybrand-600">Rumah Sakit ABC Solusinya!</span>
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Butuh pemeriksaan dokter, perawat profesional, infus vitamin, fisioterapi, atau perawatan medis darurat? Tim medis bersertifikat <strong>Rumah Sakit ABC</strong> siap melayani langsung di rumah sakit maupun datang ke rumah Anda 24 jam penuh.
+          </p>
+
+          <!-- Tombol Aksi Utama -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <button onclick="openBookingModal('Dokter Ke Rumah (Homecare)')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-brand-600/25 transition transform hover:-translate-y-0.5 cursor-pointer">
+              <i class="bx bx-calendar-plus text-xl"></i>
+              <span>Pesan Layanan Sekarang</span>
+            </button>
+
+            <a href="https://wa.me/6285129640490?text=Halo%20Rumah%20Sakit%20ABC,%20saya%20ingin%20konsultasi%20layanan%20kesehatan." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition transform hover:-translate-y-0.5">
+              <i class="bx bxl-whatsapp text-2xl"></i>
+              <span>Konsultasi Gratis via WA</span>
+            </a>
+          </div>
+
+          <!-- Poin Kepercayaan Cepat -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-brand-200/60 max-w-xl mx-auto lg:mx-0">
+            <div>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-brand-700">24/7</p>
+              <p class="text-xs sm:text-sm text-slate-500">Siaga Medis & IGD</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-brand-700">100%</p>
+              <p class="text-xs sm:text-sm text-slate-500">Tenaga Berlisensi STR</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-brand-700">&lt; 45 Mnt</p>
+              <p class="text-xs sm:text-sm text-slate-500">Respon Cepat ke Lokasi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Visual / Kartu Medis Interaktif -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Dekorasi Latar -->
+            <div class="absolute -inset-3 bg-gradient-to-tr from-brand-500/20 to-skybrand-500/20 rounded-3xl blur-xl"></div>
+            
+            <!-- Kartu Utama Visual RS ABC -->
+            <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100">
+              <div class="flex items-center justify-between pb-5 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-2xl">
+                    <i class="bx bxs-heart-circle"></i>
+                  </div>
+                  <div>
+                    <h2 class="font-display font-bold text-slate-900 text-base sm:text-lg">Layanan Cepat RS ABC</h2>
+                    <p class="text-xs text-emerald-600 font-semibold flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> Dokter & Perawat Tersedia Sekarang
+                    </p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-skybrand-50 text-skybrand-700 text-xs font-bold">Terakreditasi</span>
+              </div>
+
+              <!-- Daftar Pilihan Cepat -->
+              <div class="py-5 space-y-3">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Layanan Paling Sering Dipesan:</p>
+                
+                <button onclick="openBookingModal('Dokter Ke Rumah (Homecare)')" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-brand-50 border border-slate-100 hover:border-brand-200 transition group text-left cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-white text-brand-600 shadow-sm flex items-center justify-center text-xl">
+                      <i class="bx bx-user-voice"></i>
+                    </span>
+                    <div>
+                      <p class="font-bold text-slate-800 text-sm group-hover:text-brand-700">Panggil Dokter ke Rumah</p>
+                      <p class="text-xs text-slate-500">Pemeriksaan umum, resep & tindakan</p>
+                    </div>
+                  </div>
+                  <i class="bx bx-chevron-right text-xl text-slate-400 group-hover:text-brand-600"></i>
+                </button>
+
+                <button onclick="openBookingModal('Infus & Injeksi Vitamin')" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-brand-50 border border-slate-100 hover:border-brand-200 transition group text-left cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-white text-skybrand-600 shadow-sm flex items-center justify-center text-xl">
+                      <i class="bx bx-injection"></i>
+                    </span>
+                    <div>
+                      <p class="font-bold text-slate-800 text-sm group-hover:text-brand-700">Infus & Immune Booster</p>
+                      <p class="text-xs text-slate-500">Multivitamin & pemulihan stamina</p>
+                    </div>
+                  </div>
+                  <i class="bx bx-chevron-right text-xl text-slate-400 group-hover:text-brand-600"></i>
+                </button>
+
+                <button onclick="openBookingModal('Suster / Perawat Ke Rumah')" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-brand-50 border border-slate-100 hover:border-brand-200 transition group text-left cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-white text-rose-500 shadow-sm flex items-center justify-center text-xl">
+                      <i class="bx bx-band-aid"></i>
+                    </span>
+                    <div>
+                      <p class="font-bold text-slate-800 text-sm group-hover:text-brand-700">Perawatan Luka & Pasca Operasi</p>
+                      <p class="text-xs text-slate-500">Luka diabetes, jahitan & ganti perban</p>
+                    </div>
+                  </div>
+                  <i class="bx bx-chevron-right text-xl text-slate-400 group-hover:text-brand-600"></i>
+                </button>
+              </div>
+
+              <!-- Info Transparansi Biaya -->
+              <div class="bg-brand-50 rounded-2xl p-4 flex items-center gap-3 border border-brand-100">
+                <i class="bx bxs-shield-alt-2 text-3xl text-brand-600 shrink-0"></i>
+                <p class="text-xs text-brand-900 leading-relaxed">
+                  <strong>Biaya Jelas & Transparan:</strong> Konsultasikan keluhan Anda terlebih dahulu sebelum tim medis berangkat—tanpa biaya tersembunyi.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MENGAPA MEMILIH RUMAH SAKIT ABC ==================== -->
+  <section id="keunggulan" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Tentang & Keunggulan Kami</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900">
+          Mengapa Memilih Rumah Sakit ABC?
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Kami menggabungkan standar klinis rumah sakit modern dengan kenyamanan perawatan personal langsung di rumah Anda.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Keunggulan 1 -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-slate-50 border border-slate-100 hover:border-brand-200 hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-2xl mb-5 shadow-md shadow-brand-600/20">
+            <i class="bx bx-shield-quarter"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Aman, Nyaman & Terpercaya</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Seluruh prosedur medis mengikuti standar operasional rumah sakit dengan alat steril sekali pakai dan protokol keselamatan pasien yang ketat.
+          </p>
+        </div>
+
+        <!-- Keunggulan 2 -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-slate-50 border border-slate-100 hover:border-brand-200 hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-2xl bg-skybrand-600 text-white flex items-center justify-center text-2xl mb-5 shadow-md shadow-skybrand-600/20">
+            <i class="bx bx-clinic"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Fasilitas Medis Lengkap</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Didukung fasilitas laboratorium, radiologi, farmasi 24 jam, serta peralatan medis portabel lengkap untuk kebutuhan tindakan di rumah.
+          </p>
+        </div>
+
+        <!-- Keunggulan 3 -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-slate-50 border border-slate-100 hover:border-brand-200 hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-2xl mb-5 shadow-md shadow-brand-600/20">
+            <i class="bx bxs-user-badge"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Tenaga Kesehatan Bersertifikat</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Ditangani langsung oleh dokter umum, dokter spesialis, perawat, dan fisioterapis berpengalaman yang memiliki STR & SIP aktif.
+          </p>
+        </div>
+
+        <!-- Keunggulan 4 -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-slate-50 border border-slate-100 hover:border-brand-200 hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-2xl bg-skybrand-600 text-white flex items-center justify-center text-2xl mb-5 shadow-md shadow-skybrand-600/20">
+            <i class="bx bx-home-heart"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Layanan di RS Maupun ke Rumah</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Fleksibel sesuai kondisi pasien—Anda dapat berobat langsung di poliklinik Rumah Sakit ABC atau memanggil tim kami ke rumah, kantor, maupun hotel.
+          </p>
+        </div>
+
+        <!-- Keunggulan 5 -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-slate-50 border border-slate-100 hover:border-brand-200 hover:shadow-lg transition">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl mb-5 shadow-md shadow-emerald-600/20">
+            <i class="bx bx-support"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Konsultasi Gratis & Sigap 24 Jam</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tim triase medis kami siap merespons konsultasi awal Anda secara gratis kapan saja, termasuk hari libur dan dini hari.
+          </p>
+        </div>
+
+        <!-- Keunggulan 6 -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-brand-700 to-brand-900 text-white shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-white/15 text-white flex items-center justify-center text-2xl mb-5">
+              <i class="bx bx-first-aid"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2">Butuh Bantuan Medis Segera?</h3>
+            <p class="text-sm text-brand-100 leading-relaxed">
+              Hubungi tim medis Rumah Sakit ABC sekarang untuk mendapatkan rekomendasi penanganan yang paling tepat untuk keluarga Anda.
+            </p>
+          </div>
+          <button onclick="openBookingModal('Konsultasi Darurat / Cepat')" class="mt-6 w-full py-3 px-4 rounded-xl bg-white text-brand-800 font-bold text-sm hover:bg-brand-50 transition cursor-pointer">
+            Hubungi Tim Medis &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LAYANAN TERBAIK KAMI ==================== -->
+  <section id="layanan" class="py-16 lg:py-24 bg-slate-50 border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+        <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Layanan Terbaik Kami</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900">
+          Solusi Medis & Homecare Lengkap di Rumah Sakit ABC
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Pilih layanan kesehatan yang Anda butuhkan. Klik tombol <strong>Pesan Sekarang</strong> untuk menjadwalkan kunjungan ke rumah atau reservasi di Rumah Sakit ABC.
+        </p>
+      </div>
+
+      <!-- Filter Kategori Layanan -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10" id="service-filters">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-600 text-white shadow-sm transition cursor-pointer">
+          Semua Layanan (8)
+        </button>
+        <button data-filter="medis" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-300 transition cursor-pointer">
+          Dokter & Perawat
+        </button>
+        <button data-filter="infus" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-300 transition cursor-pointer">
+          Infus & Vitamin
+        </button>
+        <button data-filter="terapi" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-300 transition cursor-pointer">
+          Terapi & Lansia
+        </button>
+        <button data-filter="lab" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-300 transition cursor-pointer">
+          Cek Lab & Tindakan
+        </button>
+      </div>
+
+      <!-- Grid Kartu Layanan (8 Layanan Utama) -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="services-grid">
+        
+        <!-- 1. Dokter Ke Rumah -->
+        <div data-category="medis" class="service-card bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-3xl">
+                <i class="bx bx-user-voice"></i>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">24 Jam</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Dokter Ke Rumah (Homecare)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Jasa dokter homecare terbaik dengan biaya transparan, ditangani oleh dokter profesional dan berpengalaman langsung di rumah Anda.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="openBookingModal('Dokter Ke Rumah (Homecare)')" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>PESAN SEKARANG</span>
+              <i class="bx bx-right-arrow-alt text-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Suster / Perawat Ke Rumah -->
+        <div data-category="medis" class="service-card bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-skybrand-50 text-skybrand-600 flex items-center justify-center text-3xl">
+                <i class="bx bx-plus-medical"></i>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-skybrand-50 text-skybrand-700">Perawatan Luka</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Suster / Perawat Ke Rumah</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Jasa perawat homecare bersertifikat siap melayani perawatan luka diabetes, pasca operasi, injeksi obat, dan pendampingan medis.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="openBookingModal('Suster / Perawat Ke Rumah')" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>PESAN SEKARANG</span>
+              <i class="bx bx-right-arrow-alt text-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Infus & Injeksi Vitamin -->
+        <div data-category="infus" class="service-card bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-3xl">
+                <i class="bx bx-injection"></i>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700">Immune Booster</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Infus & Injeksi Vitamin</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Jasa infus dan injeksi vitamin C, B-Kompleks, serta multivitamin lengkap dengan harga terbaik oleh tim medis profesional.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="openBookingModal('Infus & Injeksi Vitamin')" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>PESAN SEKARANG</span>
+              <i class="bx bx-right-arrow-alt text-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Infus Di Rumah (24 Jam) -->
+        <div data-category="infus" class="service-card bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-3xl">
+                <i class="bx bx-droplet"></i>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">Siaga 24 Jam</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Infus Di Rumah (24 Jam)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Layanan pemasangan cairan infus dehidrasi, demam, tifus, maupun pemantauan infus di rumah yang tersedia 24 jam setiap hari.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="openBookingModal('Infus Di Rumah (24 Jam)')" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>PESAN SEKARANG</span>
+              <i class="bx bx-right-arrow-alt text-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. Fisioterapi & Akupuntur -->
+        <div data-category="terapi" class="service-card bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-3xl">
+                <i class="bx bx-body"></i>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-purple-50 text-purple-700">Rehabilitasi</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Fisioterapi & Akupuntur</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Jasa fisioterapi dan akupuntur medis untuk membantu pemulihan pasca stroke, saraf kejepit, nyeri sendi, dan cedera olahraga.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="openBookingModal('Fisioterapi & Akupuntur')" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>PESAN SEKARANG</span>
+              <i class="bx bx-right-arrow-alt text-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. Perawatan Lansia (Caregiver) -->
+        <div data-category="terapi" class="service-card bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-3xl">
+                <i class="bx bx-heart"></i>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-rose-700">Harian / Bulanan</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Perawatan Lansia (Caregiver)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Pendampingan dan perawatan lansia di rumah dengan tenaga perawat/caregiver yang prima, sabar, ramah, dan terlatih.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="openBookingModal('Perawatan Lansia (Caregiver)')" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>PESAN SEKARANG</span>
+              <i class="bx bx-right-arrow-alt text-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 7. Pemasangan Kateter & NGT -->
+        <div data-category="lab" class="service-card bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-skybrand-50 text-skybrand-600 flex items-center justify-center text-3xl">
+                <i class="bx bx-pulse"></i>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-skybrand-50 text-skybrand-700">Tindakan Medis</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Pemasangan Kateter & NGT</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Jasa pemasangan maupun penggantian selang makan (NGT) dan selang kencing (kateter) di rumah dengan prosedur steril.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="openBookingModal('Pemasangan Kateter & NGT')" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>PESAN SEKARANG</span>
+              <i class="bx bx-right-arrow-alt text-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 8. Cek Lab & Medical Check Up -->
+        <div id="paket-mcu" data-category="lab" class="service-card bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-3xl">
+                <i class="bx bx-test-tube"></i>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-700">Hasil Cepat</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Cek Lab & Medical Check Up</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Pengambilan sampel darah lengkap, kolesterol, gula darah, asam urat, dan swab test di rumah, kantor, maupun event.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="openBookingModal('Cek Lab & Medical Check Up')" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>PESAN SEKARANG</span>
+              <i class="bx bx-right-arrow-alt text-lg"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HITUNG RISIKO JANTUNG ==================== -->
+  <section id="risiko-jantung" class="bg-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl border border-slate-100">
+
+        <!-- Kolom kiri: judul -->
+        <div class="bg-slate-50 flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+          <p class="font-display font-bold text-slate-300 text-lg mb-3">Kalkulator Kesehatan</p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-tight mb-5">
+            Hitung Risiko Jantung
+          </h2>
+          <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-md">
+            Cek risiko jantung Anda dengan mengisi formulir untuk mengetahui nilai risiko jantung.
+          </p>
+        </div>
+
+        <!-- Kolom kanan: formulir -->
+        <div class="bg-[#17389e] text-white p-6 sm:p-10 lg:p-12">
+          <h3 class="font-display font-bold text-2xl sm:text-3xl mb-7">Hitung Risiko Jantung</h3>
+
+          <form id="risk-form" class="space-y-6" novalidate>
+            <!-- Jenis kelamin & merokok -->
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <p class="text-sm font-semibold mb-2">Jenis kelamin</p>
+                <div class="grid grid-cols-2 gap-3" data-group="gender">
+                  <button type="button" data-value="Laki-laki" class="toggle-btn py-3.5 rounded-xl border border-white/70 text-sm font-semibold hover:bg-white/10 transition cursor-pointer">Laki-laki</button>
+                  <button type="button" data-value="Perempuan" class="toggle-btn py-3.5 rounded-xl border border-white/70 text-sm font-semibold hover:bg-white/10 transition cursor-pointer">Perempuan</button>
+                </div>
+              </div>
+              <div>
+                <p class="text-sm font-semibold mb-2">Apakah kamu merokok?</p>
+                <div class="grid grid-cols-2 gap-3" data-group="smoke">
+                  <button type="button" data-value="Ya" class="toggle-btn py-3.5 rounded-xl border border-white/70 text-sm font-semibold hover:bg-white/10 transition cursor-pointer">Ya</button>
+                  <button type="button" data-value="Tidak" class="toggle-btn py-3.5 rounded-xl border border-white/70 text-sm font-semibold hover:bg-white/10 transition cursor-pointer">Tidak</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Berat & tinggi -->
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label for="risk-weight" class="block text-sm font-semibold mb-2">Berat Badan</label>
+                <div class="relative">
+                  <input type="number" id="risk-weight" min="20" max="300" step="0.1" placeholder="Berat" class="w-full bg-[#0f2270] rounded-xl px-4 py-4 pr-14 text-sm placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-white/60" />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold">kg</span>
+                </div>
+              </div>
+              <div>
+                <label for="risk-height" class="block text-sm font-semibold mb-2">Tinggi Badan</label>
+                <div class="relative">
+                  <input type="number" id="risk-height" min="80" max="250" step="0.1" placeholder="Tinggi Badan" class="w-full bg-[#0f2270] rounded-xl px-4 py-4 pr-14 text-sm placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-white/60" />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold">cm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Umur & tekanan darah -->
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label for="risk-age" class="block text-sm font-semibold mb-2">Umur</label>
+                <select id="risk-age" class="risk-select w-full bg-[#0f2270] rounded-xl px-4 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-white/60 cursor-pointer">
+                  <option value="">Masukan Umur Anda</option>
+                  <option value="0">18 – 39 tahun</option>
+                  <option value="1">40 – 49 tahun</option>
+                  <option value="2">50 – 59 tahun</option>
+                  <option value="3">60 tahun ke atas</option>
+                </select>
+              </div>
+              <div>
+                <label for="risk-bp" class="block text-sm font-semibold mb-2">Tekanan Darah</label>
+                <select id="risk-bp" class="risk-select w-full bg-[#0f2270] rounded-xl px-4 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-white/60 cursor-pointer">
+                  <option value="">Pilih Angka</option>
+                  <option value="0">Di bawah 120 mmHg (sistolik)</option>
+                  <option value="1">120 – 139 mmHg</option>
+                  <option value="2">140 – 159 mmHg</option>
+                  <option value="3">160 mmHg atau lebih</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" id="risk-submit" disabled class="w-full py-4 rounded-xl font-semibold text-sm transition">
+              Lanjut
+            </button>
+          </form>
+
+          <!-- Hasil perhitungan -->
+          <div id="risk-result" class="hidden mt-6 rounded-2xl bg-white/10 border border-white/20 p-5">
+            <p class="text-xs uppercase tracking-wider text-white/70 font-semibold">Hasil Perhitungan</p>
+            <p id="risk-level" class="font-display font-extrabold text-2xl mt-1"></p>
+            <p id="risk-detail" class="text-sm text-white/80 mt-1"></p>
+            <p id="risk-advice" class="text-sm text-white/90 mt-3 leading-relaxed"></p>
+            <p class="text-[11px] text-white/60 mt-3 leading-relaxed">
+              Hasil ini hanya perkiraan awal berdasarkan skor sederhana dan bukan diagnosis medis. Konsultasikan dengan dokter untuk pemeriksaan yang akurat.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ajakan pemeriksaan lebih lengkap -->
+      <div class="mt-8 rounded-3xl bg-brand-50 border border-brand-100 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+        <div class="flex flex-col md:flex-row items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-3xl shrink-0">
+            <i class="bx bxs-heart-circle"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-slate-900">Ingin melakukan pemeriksaan lebih lengkap?</h3>
+            <p class="text-sm text-slate-600 mt-1">Cek kondisi jantung dan kesehatan Anda secara menyeluruh lewat paket Medical Check Up Rumah Sakit ABC.</p>
+          </div>
+        </div>
+        <button onclick="goToMedicalCheckUp()" class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-600/20 transition cursor-pointer">
+          <span>Lihat Paket Medical Check Up</span>
+          <i class="bx bx-right-arrow-alt text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CARA PEMESANAN (3 LANGKAH MUDAH) ==================== -->
+  <section id="cara-pesan" class="py-16 lg:py-24 bg-slate-50 border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Alur Pelayanan Cepat</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900">
+          3 Langkah Mudah Mendapatkan Layanan
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Proses pemesanan praktis tanpa antre panjang di Rumah Sakit ABC.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 relative">
+        <!-- Langkah 1 -->
+        <div class="relative bg-white rounded-3xl p-8 border border-slate-100 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-brand-600/20">
+            1
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Pilih Layanan & Konsultasi</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Klik tombol pesan pada layanan yang dibutuhkan atau hubungi WhatsApp kami untuk konsultasi keluhan & estimasi biaya.
+          </p>
+        </div>
+
+        <!-- Langkah 2 -->
+        <div class="relative bg-white rounded-3xl p-8 border border-slate-100 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-skybrand-600 text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-skybrand-600/20">
+            2
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Tentukan Jadwal & Lokasi</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Pilih waktu kunjungan (segera/terjadwal) serta lokasi pelayanan: datang langsung ke Rumah Sakit ABC atau kunjungan ke rumah Anda.
+          </p>
+        </div>
+
+        <!-- Langkah 3 -->
+        <div class="relative bg-white rounded-3xl p-8 border border-slate-100 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-600/20">
+            3
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Tim Medis Siap Melayani</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Dokter atau perawat bersertifikat kami segera meluncur ke alamat Anda atau menyambut Anda tanpa antre di Rumah Sakit ABC.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STATISTIK & TESTIMONI PASIEN ==================== -->
+  <section id="testimoni" class="py-16 lg:py-24 bg-gradient-to-b from-brand-900 to-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Statistik -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 pb-16 border-b border-white/10 text-center">
+        <div class="p-5 rounded-3xl bg-white/5 border border-white/10">
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-brand-300">15.000+</p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Pasien & Keluarga Terlayani</p>
+        </div>
+        <div class="p-5 rounded-3xl bg-white/5 border border-white/10">
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-brand-300">120+</p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Dokter & Perawat Bersertifikat</p>
+        </div>
+        <div class="p-5 rounded-3xl bg-white/5 border border-white/10">
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-brand-300">24 Jam</p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Layanan Siaga Setiap Hari</p>
+        </div>
+        <div class="p-5 rounded-3xl bg-white/5 border border-white/10">
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-amber-400">4.9 / 5.0</p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Rating Kepuasan Pasien</p>
+        </div>
+      </div>
+
+      <!-- Judul Testimoni -->
+      <div class="text-center max-w-2xl mx-auto mt-16 mb-12 space-y-3">
+        <span class="text-brand-300 font-bold text-sm uppercase tracking-wider">Testimoni Pasien</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl">
+          Apa Kata Mereka Tentang Rumah Sakit ABC?
+        </h2>
+      </div>
+
+      <!-- Kartu Testimoni -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-400 text-lg mb-4">
+              <i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed italic">
+              "Tengah malam ibu saya demam tinggi dan lemas. Hubungi Rumah Sakit ABC, kurang dari 40 menit dokter dan perawat sudah tiba di rumah untuk pasang infus. Pelayanannya ramah dan sangat menenangkan."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center font-bold text-white">RN</div>
+            <div>
+              <p class="font-bold text-sm text-white">Rina Novitasari</p>
+              <p class="text-xs text-brand-200">Layanan Infus & Dokter ke Rumah</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-400 text-lg mb-4">
+              <i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed italic">
+              "Sangat terbantu dengan layanan perawatan luka diabetes ayah saya di rumah oleh perawat RS ABC. Alatnya lengkap dan steril, perawatnya telaten menjelaskan cara merawat luka sehari-hari."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-skybrand-500 flex items-center justify-center font-bold text-white">BP</div>
+            <div>
+              <p class="font-bold text-sm text-white">Budi Prasetyo</p>
+              <p class="text-xs text-brand-200">Layanan Perawat Homecare</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-400 text-lg mb-4">
+              <i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i><i class="bx bxs-star"></i>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed italic">
+              "Rutin ambil paket infus multivitamin dan cek lab di rumah untuk keluarga. Nggak perlu macet-macetan ke luar rumah, hasilnya cepat dikirim via WhatsApp dan dikonsultasikan langsung oleh dokter."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center font-bold text-white">DA</div>
+            <div>
+              <p class="font-bold text-sm text-white">Dian Anggraini</p>
+              <p class="text-xs text-brand-200">Layanan Infus Vitamin & Cek Lab</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FAQ (ACCORDION INTERAKTIF) ==================== -->
+  <section id="faq" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 space-y-3">
+        <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Pertanyaan Umum (FAQ)</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900">
+          Informasi Seputar Layanan Rumah Sakit ABC
+        </h2>
+      </div>
+
+      <div class="space-y-4" id="faq-list">
+        <!-- FAQ 1 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden">
+          <button class="faq-btn w-full flex items-center justify-between p-5 text-left font-display font-bold text-slate-900 hover:bg-slate-50 transition cursor-pointer">
+            <span>Apakah layanan homecare Rumah Sakit ABC buka 24 jam?</span>
+            <i class="bx bx-chevron-down text-2xl text-brand-600 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Ya, layanan IGD Rumah Sakit ABC maupun layanan panggilan dokter, perawat, dan infus ke rumah beroperasi <strong>24 jam setiap hari</strong>, termasuk akhir pekan dan hari libur nasional.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden">
+          <button class="faq-btn w-full flex items-center justify-between p-5 text-left font-display font-bold text-slate-900 hover:bg-slate-50 transition cursor-pointer">
+            <span>Berapa biaya layanan dokter atau perawat ke rumah?</span>
+            <i class="bx bx-chevron-down text-2xl text-brand-600 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Biaya layanan disesuaikan dengan jenis tindakan medis, obat/vitamin yang dibutuhkan, serta jarak lokasi kunjungan. Admin medis kami akan menginformasikan rincian biaya secara transparan di awal sebelum tim berangkat.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden">
+          <button class="faq-btn w-full flex items-center justify-between p-5 text-left font-display font-bold text-slate-900 hover:bg-slate-50 transition cursor-pointer">
+            <span>Area mana saja yang dijangkau oleh tim Homecare Rumah Sakit ABC?</span>
+            <i class="bx bx-chevron-down text-2xl text-brand-600 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Tim homecare kami menjangkau seluruh area Jabodetabek (Jakarta, Bogor, Depok, Tangerang, dan Bekasi) dengan penempatan tim medis terdekat agar waktu tiba lebih cepat.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden">
+          <button class="faq-btn w-full flex items-center justify-between p-5 text-left font-display font-bold text-slate-900 hover:bg-slate-50 transition cursor-pointer">
+            <span>Apakah saya bisa langsung datang berobat ke gedung Rumah Sakit ABC?</span>
+            <i class="bx bx-chevron-down text-2xl text-brand-600 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Tentu saja! Anda dapat melakukan reservasi jadwal poliklinik, laboratorium, maupun rawat inap di Rumah Sakit ABC melalui formulir pemesanan di website ini atau WhatsApp agar mendapat prioritas pelayanan tanpa antre.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA BANNER PENUTUP ==================== -->
+  <section class="py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto rounded-3xl bg-gradient-to-r from-brand-600 to-skybrand-600 p-8 sm:p-12 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="space-y-2 text-center lg:text-left max-w-2xl">
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl">
+          Kesehatan Keluarga Anda Adalah Prioritas Utama Kami
+        </h2>
+        <p class="text-brand-50 text-sm sm:text-base">
+          Jangan tunda pemeriksaan kesehatan. Konsultasikan keluhan Anda bersama tim medis Rumah Sakit ABC sekarang juga!
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto shrink-0">
+        <button onclick="openBookingModal('Konsultasi Kesehatan')" class="px-6 py-4 rounded-2xl bg-white text-brand-700 font-bold text-sm hover:bg-brand-50 transition shadow-md cursor-pointer">
+          Buat Janji / Pesan Layanan
+        </button>
+        <a href="https://wa.me/6285129640490?text=Halo%20Rumah%20Sakit%20ABC,%20saya%20ingin%20bertanya%20mengenai%20layanan%20medis." target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition shadow-md flex items-center justify-center gap-2">
+          <i class="bx bxl-whatsapp text-xl"></i>
+          <span>Chat WhatsApp 24 Jam</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-950 text-slate-400 pt-16 pb-10 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        
+        <!-- Kolom 1: Profil RS ABC -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white">
+              <i class="bx bx-plus-medical text-xl"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl text-white">
+              Rumah Sakit <span class="text-brand-400">ABC</span>
+            </span>
+          </div>
+          <p class="text-sm leading-relaxed">
+            Pusat layanan kesehatan terpadu dan homecare medis profesional 24 jam. Menghadirkan dokter, perawat, dan fasilitas diagnostik terbaik langsung ke rumah Anda.
+          </p>
+        </div>
+
+        <!-- Kolom 2: Layanan Populer -->
+        <div>
+          <h3 class="font-display font-bold text-white text-base mb-4">Layanan Unggulan</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="openBookingModal('Dokter Ke Rumah (Homecare)')" class="hover:text-brand-400 transition cursor-pointer">Dokter Ke Rumah (Homecare)</button></li>
+            <li><button onclick="openBookingModal('Suster / Perawat Ke Rumah')" class="hover:text-brand-400 transition cursor-pointer">Suster / Perawat Ke Rumah</button></li>
+            <li><button onclick="openBookingModal('Infus & Injeksi Vitamin')" class="hover:text-brand-400 transition cursor-pointer">Infus & Injeksi Vitamin</button></li>
+            <li><button onclick="openBookingModal('Infus Di Rumah (24 Jam)')" class="hover:text-brand-400 transition cursor-pointer">Infus Di Rumah 24 Jam</button></li>
+            <li><button onclick="openBookingModal('Fisioterapi & Akupuntur')" class="hover:text-brand-400 transition cursor-pointer">Fisioterapi & Akupuntur</button></li>
+            <li><button onclick="openBookingModal('Perawatan Lansia (Caregiver)')" class="hover:text-brand-400 transition cursor-pointer">Perawatan Lansia</button></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Tautan Cepat -->
+        <div>
+          <h3 class="font-display font-bold text-white text-base mb-4">Informasi</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#beranda" class="hover:text-brand-400 transition">Beranda</a></li>
+            <li><a href="#keunggulan" class="hover:text-brand-400 transition">Mengapa Rumah Sakit ABC</a></li>
+            <li><a href="#layanan" class="hover:text-brand-400 transition">Daftar Layanan Medis</a></li>
+            <li><a href="#risiko-jantung" class="hover:text-brand-400 transition">Hitung Risiko Jantung</a></li>
+            <li><a href="#cara-pesan" class="hover:text-brand-400 transition">Cara Pemesanan</a></li>
+            <li><a href="#testimoni" class="hover:text-brand-400 transition">Testimoni Pasien</a></li>
+            <li><a href="#faq" class="hover:text-brand-400 transition">Pertanyaan Umum (FAQ)</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 4: Kontak & Alamat -->
+        <div>
+          <h3 class="font-display font-bold text-white text-base mb-4">Kontak & Lokasi</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-3">
+              <i class="bx bxs-map text-brand-400 text-lg mt-0.5 shrink-0"></i>
+              <span>Jl. Kesehatan Raya No. 88, Tangerang & Layanan Homecare Jabodetabek</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="bx bxs-phone-call text-brand-400 text-lg shrink-0"></i>
+              <a href="tel:+6285129640490" class="hover:text-white transition">Call Center: (+62) 851-2964-0490</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="bx bxs-ambulance text-brand-400 text-lg shrink-0"></i>
+              <a href="tel:+62895385138956" class="hover:text-white transition">IGD 24 Jam: +62 895-3851-38956</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="bx bxl-whatsapp text-emerald-400 text-lg shrink-0"></i>
+              <a href="https://wa.me/6285129640490" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">WhatsApp: +62 851-2964-0490</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="bx bxs-time-five text-brand-400 text-lg shrink-0"></i>
+              <span>Buka Setiap Hari: 24 Jam</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; 2026 Rumah Sakit ABC. Hak Cipta Dilindungi Undang-Undang.</p>
+        <p>Layanan Kesehatan & Medical Homecare Terpercaya</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a href="https://wa.me/6285129640490?text=Halo%20Rumah%20Sakit%20ABC,%20saya%20butuh%20layanan%20medis%20/%20homecare." target="_blank" rel="noopener noreferrer" aria-label="Hubungi WhatsApp Rumah Sakit ABC" class="wa-pulse fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-3.5 rounded-full shadow-xl transition transform hover:scale-105">
+    <i class="bx bxl-whatsapp text-2xl sm:text-3xl"></i>
+    <span class="hidden sm:inline text-sm pr-1">Chat Dokter / Admin</span>
+  </a>
+
+  <!-- ==================== MODAL PEMESANAN LAYANAN ==================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100">
+      
+      <!-- Header Modal -->
+      <div class="flex items-center justify-between p-6 border-b border-slate-100 sticky top-0 bg-white z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-xl">
+            <i class="bx bx-calendar-plus"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-slate-900">Pesan Layanan RS ABC</h3>
+            <p class="text-xs text-slate-500">Respon cepat tim medis kami dalam hitungan menit</p>
+          </div>
+        </div>
+        <button onclick="closeBookingModal()" aria-label="Tutup Modal" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer">
+          <i class="bx bx-x text-2xl"></i>
+        </button>
+      </div>
+
+      <!-- Form Pemesanan -->
+      <form id="booking-form" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Layanan yang Dipilih</label>
+          <select id="service-select" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="Dokter Ke Rumah (Homecare)">Dokter Ke Rumah (Homecare)</option>
+            <option value="Suster / Perawat Ke Rumah">Suster / Perawat Ke Rumah</option>
+            <option value="Infus & Injeksi Vitamin">Infus & Injeksi Vitamin</option>
+            <option value="Infus Di Rumah (24 Jam)">Infus Di Rumah (24 Jam)</option>
+            <option value="Fisioterapi & Akupuntur">Fisioterapi & Akupuntur</option>
+            <option value="Perawatan Lansia (Caregiver)">Perawatan Lansia (Caregiver)</option>
+            <option value="Pemasangan Kateter & NGT">Pemasangan Kateter & NGT</option>
+            <option value="Cek Lab & Medical Check Up">Cek Lab & Medical Check Up</option>
+            <option value="Konsultasi Medis Umum">Konsultasi Medis Umum / Poliklinik RS ABC</option>
+          </select>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Lengkap Pasien</label>
+            <input type="text" id="patient-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">No. WhatsApp Aktif</label>
+            <input type="tel" id="patient-wa" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Jenis Pelayanan</label>
+            <select id="visit-type" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="Homecare (Tim Medis ke Rumah)">Homecare (Tim ke Rumah)</option>
+              <option value="Datang ke Rumah Sakit ABC">Datang ke Rumah Sakit ABC</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Jadwal Kunjungan</label>
+            <input type="date" id="visit-date" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Alamat Lengkap / Keluhan Singkat</label>
+          <textarea id="patient-notes" rows="3" required placeholder="Tuliskan alamat kunjungan (jika homecare) dan keluhan yang dirasakan pasien..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition cursor-pointer">
+            <i class="bx bxl-whatsapp text-xl"></i>
+            <span>Kirim Pesanan via WhatsApp</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Konfirmasi Ringkasan Pesanan (Muncul setelah submit) -->
+      <div id="booking-confirmation" class="hidden p-6 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mx-auto">
+          <i class="bx bx-check-circle"></i>
+        </div>
+        <h4 class="font-display font-bold text-xl text-slate-900">Permintaan Berhasil Dibuat!</h4>
+        <p class="text-sm text-slate-600">
+          Terima kasih, data pemesanan Anda telah diteruskan ke WhatsApp Admin Medis <strong>Rumah Sakit ABC</strong>.
+        </p>
+        <div id="booking-summary-box" class="bg-slate-50 rounded-2xl p-4 text-left text-xs text-slate-700 space-y-1.5 border border-slate-200"></div>
+        <button onclick="closeBookingModal()" class="w-full py-3 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 transition cursor-pointer">
+          Selesai
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+  <script src="js/script.js"></script>
+</body>
+</html>
